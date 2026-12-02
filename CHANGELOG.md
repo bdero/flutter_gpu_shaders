@@ -1,3 +1,8 @@
+## Unreleased
+
+* No longer depends on the Flutter SDK, so a plain Dart package can use it. A Flutter build still takes `impellerc` from its SDK.
+* `pinnedImpellerc` lets a build with no Flutter SDK download a pinned `impellerc`, checked against a sha256. Off unless set.
+
 ## 0.5.2
 
 * Track the `impellerc` binary as a build input, so bundles rebuild whenever the engine artifacts change.

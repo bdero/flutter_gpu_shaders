@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:crypto/crypto.dart' as crypto;
 import 'package:data_assets/data_assets.dart';
 import 'package:flutter_gpu_shaders/build.dart';
-import 'package:flutter_test/flutter_test.dart';
+import 'package:test/test.dart';
 import 'package:hooks/hooks.dart';
 
 void main() {

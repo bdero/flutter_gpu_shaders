@@ -82,3 +82,20 @@ Use native asset build hooks to import Flutter GPU shader bundle assets.
           "Failed to load base shader bundle! ($_kBaseShaderBundlePath)");
     }
     ```
+
+## Building without Flutter
+
+The package has no Flutter SDK dependency, so a plain Dart package can compile shader bundles with it. `findImpellerC` takes the compiler from the `IMPELLERC` environment variable or from the Flutter SDK when there is one.
+
+With neither, a build can opt in to downloading a pinned `impellerc` by setting `pinnedImpellerc` before it compiles. Nothing is downloaded unless it is set, and the archive is checked against the sha256 the pin carries.
+
+```dart
+import 'package:flutter_gpu_shaders/environment.dart';
+
+pinnedImpellerc = const PinnedImpellerc(
+  engineRevision: '<engine commit>',
+  archiveSha256: {'linux-x64': '<sha256 of that host\'s artifacts.zip>'},
+);
+```
+
+A bundle loaded by Flutter GPU must come from the running engine's own `impellerc`, so a Flutter build never uses the pinned one.
