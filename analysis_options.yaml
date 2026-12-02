@@ -1,4 +1,9 @@
-include: package:flutter_lints/flutter.yaml
+include: package:lints/recommended.yaml
+
+analyzer:
+  exclude:
+    # A Flutter app the hook is verified against, analyzed as its own package.
+    - test_fixtures/**
 
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options
